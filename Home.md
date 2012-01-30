@@ -1,0 +1,1 @@
+Welcome to the elasticsearch-river-mongodb wiki!
