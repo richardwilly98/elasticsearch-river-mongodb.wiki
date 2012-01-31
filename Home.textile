@@ -59,8 +59,15 @@ h2. Install Guide
 
 h3. How to install
 
-* Create path %ES_HOME%\plugins\mongodb-river
-* Copy files: mongo-java-driver-2.5.3.jar and elasticsearch-river-mongodb-1.1.0-SNAPSHOT.jar in ES_HOME\plugins\mongodb-river.
+h4. Using plugin.bat
+
+* Execute from shell prompt: %ES_HOME%\bin\plugin.bat -install richardwilly98/elasticsearch-river-mongodb/1.0.0
+* Restart ElasticSearch.
+
+h4. Manually
+
+* Create path %ES_HOME%\plugins\river-mongodb
+* Copy files: mongo-java-driver-2.5.3.jar and elasticsearch-river-mongodb-1.1.0-SNAPSHOT.jar in %ES_HOME%\plugins\river-mongodb.
 * Restart ElasticSearch.
 * Replace ${mongo.db.name}, ${mongo.collection.name}, ${mongo.is.gridfs.collection}, ${es.index.name} and ${es.type.name} by the correct values.
 * From shell execute the command:
