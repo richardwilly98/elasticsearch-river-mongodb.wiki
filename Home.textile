@@ -17,7 +17,7 @@ h3. GridFS Mongo Document Implementation
 GridFS Mongo document (with large binary content) requires transformation before being stored in ElasticSearch. It requires mapper-attachment plugin [2] installed in ElasticSearch. A specific mapping is specified to support GridFS Mongo document in ElasticSearch:
 <pre lang="actionscript">{
   "testindex" : {
-    “files" : {
+    "files" : {
       "properties" : {
         "content" : {
           "path" : "full",
@@ -37,7 +37,7 @@ GridFS Mongo document (with large binary content) requires transformation before
       "chunkSize" : { "type" : "long" },
       "md5" : { "type" : "string" },
       "length" : { "type" : "long" },
-      "filename" : { “type" : "string" },
+      "filename" : { "type" : "string" },
       "contentType" : { "type" : "string" },
       "uploadDate" : { 
         "format" : "dateOptionalTime",
