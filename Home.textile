@@ -115,12 +115,17 @@ h4. Example
 h3. Validation
 
 Import a PDF file using mongofiles utility.
-<pre lang="actionscript">%MONGO_HOME%\bin/mongofiles.exe --host localhost:27017 --db
- testmongo --collection files put test-large-document.pdf
+<pre lang="actionscript">%MONGO_HOME%\bin\mongofiles.exe --host localhost:27017 --db testmongo --collection files put test-large-document.pdf
 connected to: localhost:27017
-added file: { _id: ObjectId('4f244b4528a039f8f1178fdd'), filename: "test-large-d
-ocument.pdf", chunkSize: 262144, uploadDate: new Date(1327778630447), md5: "8ae3
-c6998db4ebbaf69421464e0c3ff9", length: 50255626 }
+added file: 
+{
+	_id: ObjectId('4f244b4528a039f8f1178fdd'), 
+	filename: "test-large-document.pdf", 
+	chunkSize: 262144, 
+	uploadDate: new Date(1327778630447), 
+	md5: "8ae3c6998db4ebbaf69421464e0c3ff9", 
+	length: 50255626 
+}
 done!</pre>
 
 Retrieve the indexed document by the id:
@@ -136,4 +141,5 @@ fn0. "http://www.mongodb.org/display/DOCS/Replica+Set+Tutorial":http://www.mongo
 fn1. "http://www.mongodb.org/display/DOCS/Tailable+Cursors":http://www.mongodb.org/display/DOCS/Tailable+Cursors
 
 fn2. "http://www.elasticsearch.org/guide/reference/mapping/attachment-type.html":http://www.elasticsearch.org/guide/reference/mapping/attachment-type.html
+
 # Much more details about oplog collection: "http://www.snailinaturtleneck.com/blog/2010/10/12/replication-internals/":http://www.snailinaturtleneck.com/blog/2010/10/12/replication-internals/
