@@ -61,11 +61,13 @@ h3. How to install
 
 The plugin has a dependency to "elasticsearch-mapper-attachment":https://github.com/elasticsearch/elasticsearch-mapper-attachments
 
-In order to install this plugin, simply run: %ES_HOME\bin\plugin.bat -install elasticsearch/elasticsearch-mapper-attachments/1.0.0.
+* In order to install this plugin, simply run: 
+<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -install elasticsearch/elasticsearch-mapper-attachments/1.0.0</pre>
 
 h4. Using plugin.bat
 
-* Execute from shell prompt: %ES_HOME%\bin\plugin.bat -install richardwilly98/elasticsearch-river-mongodb/1.0.0
+* Simply run: 
+<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -install richardwilly98/elasticsearch-river-mongodb/1.0.0</pre>
 * Restart ElasticSearch.
 
 h4. Manually
