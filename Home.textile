@@ -142,4 +142,4 @@ fn1. "http://www.mongodb.org/display/DOCS/Tailable+Cursors":http://www.mongodb.o
 
 fn2. "http://www.elasticsearch.org/guide/reference/mapping/attachment-type.html":http://www.elasticsearch.org/guide/reference/mapping/attachment-type.html
 
-# Much more details about oplog collection: "http://www.snailinaturtleneck.com/blog/2010/10/12/replication-internals/":http://www.snailinaturtleneck.com/blog/2010/10/12/replication-internals/
+* Much more details about oplog collection: "http://www.snailinaturtleneck.com/blog/2010/10/12/replication-internals/":http://www.snailinaturtleneck.com/blog/2010/10/12/replication-internals/
