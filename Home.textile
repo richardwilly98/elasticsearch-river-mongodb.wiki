@@ -81,7 +81,7 @@ h3. Configuration
 
 Create a new river for each MongoDB collection that should be indexed by ElasticSearch.
 
-* Replace ${mongo.db.name}, ${mongo.collection.name}, ${mongo.is.gridfs.collection}, ${es.index.name} and ${es.type.name} by the correct values. ${mongo.db.host} (default value: localhost) and ${mongo.db.port} (default value: 27017) are optional parameters.
+* Replace ${mongo.db.name}, ${mongo.collection.name}, ${mongo.is.gridfs.collection}, ${es.index.name} and ${es.type.name} by the correct values. ${mongo.instance.host} (default value: localhost) and ${mongo.instance.port} (default value: 27017) are optional parameters.
 * From shell execute the command:
 
 <pre lang="actionscript">$ curl -XPUT "localhost:9200/_river/mongodb/_meta" -d '
@@ -89,8 +89,8 @@ Create a new river for each MongoDB collection that should be indexed by Elastic
   type: "mongodb",
   mongodb: { 
     db: ${mongo.db.name}, 
-    host: ${mongo.db.host}, 
-    port: ${mongo.db.port}, 
+    host: ${mongo.instance.host}, 
+    port: ${mongo.instance.port}, 
     collection: ${mongo.collection.name}, 
     gridfs: ${mongo.is.gridfs.collection}
   }, 
