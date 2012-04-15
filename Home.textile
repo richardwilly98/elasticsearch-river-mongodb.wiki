@@ -145,4 +145,6 @@ fn1. "http://www.mongodb.org/display/DOCS/Tailable+Cursors":http://www.mongodb.o
 
 fn2. "http://www.elasticsearch.org/guide/reference/mapping/attachment-type.html":http://www.elasticsearch.org/guide/reference/mapping/attachment-type.html
 
+fn3. "Ubuntu install script for MongoDB and ElasticSearch":https://gist.github.com/2392977
+
 * Much more details about oplog collection: "http://www.snailinaturtleneck.com/blog/2010/10/12/replication-internals/":http://www.snailinaturtleneck.com/blog/2010/10/12/replication-internals/
