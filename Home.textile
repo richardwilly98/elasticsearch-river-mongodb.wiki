@@ -100,7 +100,8 @@ Create a new river for each MongoDB collection that should be indexed by Elastic
   }
 }'</pre>
 
-h4. Example
+* Example:
+
 <pre lang="actionscript">$ curl -XPUT "localhost:9200/_river/mongogridfs/_meta" -d'
 {
   type: "mongodb",
