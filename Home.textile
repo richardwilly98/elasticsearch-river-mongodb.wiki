@@ -99,8 +99,8 @@ Create a new river for each MongoDB collection that should be indexed by Elastic
     "options": { "secondary_read_preference" : true},
     "credentials":
     [
-      { db: "local", user: "local", password: "mysecretpassword" },
-      { db: "testriver", user: "richard", password: "mysecretpassword" }
+      { db: "local", user: ${mongo.local.user}, password: ${mongo.local.password} },
+      { db: ${mongo.db.name}, user: ${mongo.db.user}, password: ${mongo.db.password} }
     ],
     db: ${mongo.db.name}, 
     collection: ${mongo.collection.name}, 
