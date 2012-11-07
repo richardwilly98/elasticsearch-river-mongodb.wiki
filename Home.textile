@@ -92,28 +92,28 @@ Create a new river for each MongoDB collection that should be indexed by Elastic
 
 <pre lang="actionscript">$ curl -XPUT "localhost:9200/_river/mongodb/_meta" -d '
 {
-  type: "mongodb",
-  mongodb: { 
+  "type": "mongodb",
+  "mongodb": { 
     "servers":
     [
-      { host: ${mongo.instance1.host}, port: ${mongo.instance1.port} },
-      { host: ${mongo.instance2.host}, port: ${mongo.instance2.port} }
+      { "host": ${mongo.instance1.host}, "port": ${mongo.instance1.port} },
+      { "host": ${mongo.instance2.host}, "port": ${mongo.instance2.port} }
     ],
     "options": { "secondary_read_preference" : true},
     "credentials":
     [
-      { db: "local", user: ${mongo.local.user}, password: ${mongo.local.password} },
-      { db: ${mongo.db.name}, user: ${mongo.db.user}, password: ${mongo.db.password} }
+      { "db": "local", "user": ${mongo.local.user}, "password": ${mongo.local.password} },
+      { "db": ${mongo.db.name}, "user": ${mongo.db.user}, "password": ${mongo.db.password} }
     ],
-    db: ${mongo.db.name}, 
-    collection: ${mongo.collection.name}, 
-    gridfs: ${mongo.is.gridfs.collection},
-    filter: ${mongo.filter}
+    "db": ${mongo.db.name}, 
+    "collection": ${mongo.collection.name}, 
+    "gridfs": ${mongo.is.gridfs.collection},
+    "filter": ${mongo.filter}
   }, 
-  index: { 
-    name: ${es.index.name}, 
-    throttle_size: ${es.throttle.size},
-    type: ${es.type.name}
+  "index": { 
+    "name": ${es.index.name}, 
+    "throttle_size": ${es.throttle.size},
+    "type": ${es.type.name}
   }
 }'</pre>
 
@@ -121,15 +121,15 @@ Create a new river for each MongoDB collection that should be indexed by Elastic
 
 <pre lang="actionscript">$ curl -XPUT "localhost:9200/_river/mongogridfs/_meta" -d'
 {
-  type: "mongodb",
-    mongodb: {
-      db: "testmongo", 
-      collection: "files", 
-      gridfs: true
+  "type": "mongodb",
+    "mongodb": {
+      "db": "testmongo", 
+      "collection": "files", 
+      "gridfs": true
     },
-    index: {
-      name: "testmongo", 
-      type: "files"
+    "index": {
+      "name": "testmongo", 
+      "type": "files"
     }
 }'</pre>
 
