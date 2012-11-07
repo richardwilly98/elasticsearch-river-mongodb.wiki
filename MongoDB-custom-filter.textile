@@ -21,7 +21,8 @@ So the river setting will be:
   "name": "documentsindex",
  }
 }</pre>
-Filter has been only tested use "MongoDB dot notation" [1].
+
+Filter has been only tested with "MongoDB dot notation" [1].
 
 Filter value should be prefix by o. because of the structure of the document in oplog.rs collection. More details available here [2].
 
