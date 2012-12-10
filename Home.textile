@@ -3,7 +3,7 @@ Welcome to the elasticsearch-river-mongodb wiki!
 h2. Introduction
 
 This river uses "MongoDB":http://www.mongodb.org/ as datasource. It support attachment ("GridFS":http://www.mongodb.org/display/DOCS/GridFS).
-The main branch support ElasticSearch 0.19.11 and MongoDB 2.2.1
+The main branch support ElasticSearch 0.20.1 and MongoDB 2.2.2
 
 h2. Design
 
@@ -68,13 +68,13 @@ The plugin has a dependency to "elasticsearch-mapper-attachment":https://github.
 h4. Using plugin.bat
 
 * Simply run: 
-<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -install richardwilly98/elasticsearch-river-mongodb/1.5.0</pre>
+<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -install richardwilly98/elasticsearch-river-mongodb/1.6.0</pre>
 * Restart ElasticSearch.
 
 h4. Manually
 
 * Create path %ES_HOME%\plugins\river-mongodb
-* Copy files: mongo-java-driver-2.9.3.jar and elasticsearch-river-mongodb-1.5.0.jar in %ES_HOME%\plugins\river-mongodb.
+* Copy files: mongo-java-driver-2.10.1.jar and elasticsearch-river-mongodb-1.6.0.jar in %ES_HOME%\plugins\river-mongodb.
 * Restart ElasticSearch.
 
 h3. Configuration
@@ -154,6 +154,71 @@ Retrieve the indexed document by the id:
 
 The imported PDF contains the word ‘Reference’.
 <pre lang="actionscript">$ curl -XGET "localhost:9200/testmongo/files/_search?q=Reference&pretty=true"</pre>
+
+h2. Features
+
+h3. Sharded collection
+
+The plugin should point to one of more mongos instance. It will discover automatically the shards available (looking at config.shards collection).
+It will create one thread monitoring oplog.rs for each shard.
+
+h3. Script filters
+
+This feature requires "lang-javascript" plugin.
+* In order to install this plugin, simply run: 
+<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -install elasticsearch/elasticsearch-lang-javascript/1.2.0</pre>
+
+A new attribute "script" should be added to "mongodb" attribute.
+
+* Example:
+
+Assuming the document in MongoDB has an attribute "title_from_mongo" and this attribute should mapped to the attribute "title".
+
+<pre lang="actionscript">$ curl -XPUT "localhost:9200/_river/mongogridfs/_meta" -d'
+{
+  "type": "mongodb",
+    "mongodb": {
+      "db": "testmongo", 
+      "collection": "documents", 
+      "script": "ctx.document.title = ctx.document.title_from_mongo; delete ctx.document.title_from_mongo;"
+    },
+    "index": {
+      "name": "testmongo", 
+      "type": "documents"
+    }
+}'</pre>
+
+Assuming the document in MongoDB has an attribute "state" if it's value is 'CLOSED' the document should be deleted from ES index.
+
+<pre lang="actionscript">$ curl -XPUT "localhost:9200/_river/mongogridfs/_meta" -d'
+{
+  "type": "mongodb",
+    "mongodb": {
+      "db": "testmongo", 
+      "collection": "documents", 
+      "script": "if( ctx.document.state == 'CLOSED' ) { ctx.deleted = true; }"
+    },
+    "index": {
+      "name": "testmongo", 
+      "type": "documents"
+    }
+}'</pre>
+
+Assuming the document in MongoDB has an attribute "scorce". Only documents with score > 100 should be indexed.
+
+<pre lang="actionscript">$ curl -XPUT "localhost:9200/_river/mongogridfs/_meta" -d'
+{
+  "type": "mongodb",
+    "mongodb": {
+      "db": "testmongo", 
+      "collection": "documents", 
+      "script": "if( ctx.document.score > 100 ) { ctx.ignore = true; }"
+    },
+    "index": {
+      "name": "testmongo", 
+      "type": "documents"
+    }
+}'</pre>
 
 h2. Resources
 
