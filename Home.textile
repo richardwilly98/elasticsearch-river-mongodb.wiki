@@ -69,6 +69,10 @@ h4. Using plugin.bat
 
 * Simply run: 
 <pre lang="actionscript">%ES_HOME%\bin\plugin.bat -install richardwilly98/elasticsearch-river-mongodb/1.6.0</pre>
+
+Since ES 0.20.2 the plugins cannot be deployed from the command line above. Please execute as temporary:
+<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -url https://github.com/downloads/richardwilly98/elasticsearch-river-mongodb/elasticsearch-river-mongodb-1.6.1.zip -install river-mongodb</pre>
+
 * Restart ElasticSearch.
 
 h4. Manually
