@@ -3,7 +3,7 @@ Welcome to the elasticsearch-river-mongodb wiki!
 h2. Introduction
 
 This river uses "MongoDB":http://www.mongodb.org/ as datasource. It support attachment ("GridFS":http://www.mongodb.org/display/DOCS/GridFS).
-The main branch support ElasticSearch 0.20.1 and MongoDB 2.2.2
+The main branch support ElasticSearch 0.20.5 and MongoDB 2.2.3
 
 h2. Design
 
@@ -68,17 +68,17 @@ The plugin has a dependency to "elasticsearch-mapper-attachment":https://github.
 h4. Using plugin.bat
 
 * Simply run: 
-<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -install richardwilly98/elasticsearch-river-mongodb/1.6.0</pre>
+<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -install richardwilly98/elasticsearch-river-mongodb/1.6.4</pre>
 
-Since ES 0.20.2 the plugins cannot be deployed from the command line above. Please execute as temporary workaround:
-<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -url https://github.com/downloads/richardwilly98/elasticsearch-river-mongodb/elasticsearch-river-mongodb-1.6.1.zip -install river-mongodb</pre>
+* Since ES 0.20.2 the plugins cannot be deployed from the command line above. Please execute as temporary workaround:
+<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -url https://github.com/downloads/richardwilly98/elasticsearch-river-mongodb/elasticsearch-river-mongodb-1.6.4.zip -install river-mongodb</pre>
 
 * Restart ElasticSearch.
 
 h4. Manually
 
 * Create path %ES_HOME%\plugins\river-mongodb
-* Copy files: mongo-java-driver-2.10.1.jar and elasticsearch-river-mongodb-1.6.0.jar in %ES_HOME%\plugins\river-mongodb.
+* Copy files: mongo-java-driver-2.10.1.jar and elasticsearch-river-mongodb-1.6.4.jar in %ES_HOME%\plugins\river-mongodb.
 * Restart ElasticSearch.
 
 h3. Configuration
@@ -89,7 +89,7 @@ Create a new river for each MongoDB collection that should be indexed by Elastic
 ** ${es.river.name} is the Elasticsearch river name
 ** servers is an array of mongo instances. If not specify the ${mongo.instance1.host} (default value: localhost) and ${mongo.instance1.port} (default value: 27017)
 ** options define the mongo options settings used by the driver (only secondary_read_preference is implemented).
-** credentials is an array of the credential required by the databases. db can be 'admin', 'local' or '${mongo.db.name}'. If 'admin' the admin credential is used to connect to local and ${mongo.db.name} database otherwise different credentials can be used. See example [4].
+** credentials is an array of the credential required by the databases. db can be 'admin' or 'local'. The credentials are used to connect to local and ${mongo.db.name}. See example [4].
 ** In index a throttle size can be defined ${es.throttle.size} default value is 500.
 ** In mongo a custom filter can be added in ${mongo.filter}. For more details see [5].
 
@@ -108,7 +108,7 @@ Create a new river for each MongoDB collection that should be indexed by Elastic
     "credentials":
     [
       { "db": "local", "user": ${mongo.local.user}, "password": ${mongo.local.password} },
-      { "db": ${mongo.db.name}, "user": ${mongo.db.user}, "password": ${mongo.db.password} }
+      { "db": "admin", "user": ${mongo.db.user}, "password": ${mongo.db.password} }
     ],
     "db": ${mongo.db.name}, 
     "collection": ${mongo.collection.name}, 
