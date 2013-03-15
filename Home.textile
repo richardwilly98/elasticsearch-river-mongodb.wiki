@@ -16,6 +16,7 @@ Mongo document is stored within ElasticSearch without transformation. The new do
 h3. GridFS Mongo Document Implementation
 
 GridFS Mongo document (with large binary content) requires transformation before being stored in ElasticSearch. It requires mapper-attachment plugin [2] installed in ElasticSearch. A specific mapping is specified to support GridFS Mongo document in ElasticSearch:
+* Maping for attachment
 <pre lang="actionscript">{
   "testindex" : {
     "files" : {
@@ -140,7 +141,7 @@ Create a new river for each MongoDB collection that should be indexed by Elastic
 
 h3. Validation
 
-Import a PDF file using mongofiles utility.
+* Import a PDF file using mongofiles utility.
 <pre lang="actionscript">%MONGO_HOME%\bin\mongofiles.exe --host localhost:27017 --db testmongo --collection files put test-large-document.pdf
 connected to: localhost:27017
 added file: 
@@ -154,10 +155,10 @@ added file:
 }
 done!</pre>
 
-Retrieve the indexed document by the id:
+* Retrieve the indexed document by the id:
 <pre lang="actionscript">$ curl -XGET "localhost:9200/testmongo/files/4f244b4528a039f8f1178fdd?pretty=true"</pre>
 
-The imported PDF contains the word ‘Reference’.
+* The imported PDF contains the word ‘Reference’.
 <pre lang="actionscript">$ curl -XGET "localhost:9200/testmongo/files/_search?q=Reference&pretty=true"</pre>
 
 h2. Features
