@@ -3,7 +3,7 @@ Welcome to the elasticsearch-river-mongodb wiki!
 h2. Introduction
 
 This river uses "MongoDB":http://www.mongodb.org/ as datasource. It support attachment ("GridFS":http://www.mongodb.org/display/DOCS/GridFS).
-The main branch support ElasticSearch 0.20.6 and MongoDB 2.4.1
+The main branch support ElasticSearch 0.90.0 and MongoDB 2.4.3
 
 h2. Design
 
@@ -74,15 +74,17 @@ h4. Using plugin.bat
 * Since ES 0.20.2 the plugins cannot be deployed from the command line above. Please execute as temporary workaround:
 <pre lang="actionscript">%ES_HOME%\bin\plugin.bat -url https://github.com/downloads/richardwilly98/elasticsearch-river-mongodb/elasticsearch-river-mongodb-1.6.5.zip -install river-mongodb</pre>
 
+Release 1.6.5 is the last release available from https://github.com/downloads/richardwilly98/elasticsearch-river-mongodb
+
 * The river is also available in "Maven Central Repository":
-<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -url http://search.maven.org/remotecontent?filepath=com/github/richardwilly98/elasticsearch/elasticsearch-river-mongodb/1.6.5/elasticsearch-river-mongodb-1.6.5.zip -install river-mongodb</pre>
+<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -url https://oss.sonatype.org/content/repositories/releases/com/github/richardwilly98/elasticsearch/elasticsearch-river-mongodb/1.6.6/elasticsearch-river-mongodb-1.6.6.zip -install river-mongodb</pre>
 
 * Restart ElasticSearch.
 
 h4. Manually
 
 * Create path %ES_HOME%\plugins\river-mongodb
-* Copy files: mongo-java-driver-2.10.1.jar and elasticsearch-river-mongodb-1.6.5.jar in %ES_HOME%\plugins\river-mongodb.
+* Copy files: mongo-java-driver-2.11.1.jar and elasticsearch-river-mongodb-1.6.6.jar in %ES_HOME%\plugins\river-mongodb.
 * Restart ElasticSearch.
 
 h3. Configuration
