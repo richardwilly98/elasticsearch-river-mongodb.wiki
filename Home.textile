@@ -94,7 +94,10 @@ Create a new river for each MongoDB collection that should be indexed by Elastic
 * Replace ${es.river.name}, ${mongo.db.name}, ${mongo.collection.name}, ${mongo.is.gridfs.collection}, ${es.index.name} and ${es.type.name} by the correct values. Parameters servers, options and credentials are optional. 
 ** ${es.river.name} is the Elasticsearch river name
 ** servers is an array of mongo instances. If not specify the ${mongo.instance1.host} (default value: localhost) and ${mongo.instance1.port} (default value: 27017)
-** options define the mongo options settings used by the driver (only secondary_read_preference is implemented).
+** options define additional river options.
+*** Mongo options settings used by the driver (only secondary_read_preference is implemented).
+*** drop_collection can be used to remove all document associated with the index type when the collection is dropper from MongoDB.
+*** exclude_fields this option will remove unwanted fields from MongoDB before documents are indexed in ES. See example [6].
 ** credentials is an array of the credential required by the databases. db can be 'admin' or 'local'. The credentials are used to connect to local and ${mongo.db.name}. See example [4].
 ** In index a throttle size can be defined ${es.throttle.size} default value is 500.
 ** In mongo a custom filter can be added in ${mongo.filter}. For more details see [5].
@@ -110,7 +113,7 @@ Create a new river for each MongoDB collection that should be indexed by Elastic
       { "host": ${mongo.instance1.host}, "port": ${mongo.instance1.port} },
       { "host": ${mongo.instance2.host}, "port": ${mongo.instance2.port} }
     ],
-    "options": { "secondary_read_preference" : true},
+    "options": { "secondary_read_preference" : true, "drop_collection": ${mongo.drop.collection}, "exclude_fields": ${mongo.exclude.field}},
     "credentials":
     [
       { "db": "local", "user": ${mongo.local.user}, "password": ${mongo.local.password} },
@@ -244,5 +247,7 @@ fn3. "Ubuntu install script for MongoDB and ElasticSearch":https://gist.github.c
 fn4. "Example river settings with replica set and database authentication":https://github.com/richardwilly98/elasticsearch-river-mongodb/blob/master/resources/river-settings-with-replicaset-and-authentication.txt
 
 fn5. "MongoDB custom filter":https://github.com/richardwilly98/elasticsearch-river-mongodb/wiki/MongoDB-custom-filter
+
+fn6. "Example river settings with exclude fields":https://github.com/richardwilly98/elasticsearch-river-mongodb/blob/master/resources/issues/76/mongodb-river-simple.json
 
 * Much more details about oplog collection: "http://www.snailinaturtleneck.com/blog/2010/10/12/replication-internals/":http://www.snailinaturtleneck.com/blog/2010/10/12/replication-internals/
