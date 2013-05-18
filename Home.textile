@@ -77,14 +77,14 @@ h4. Using plugin.bat
 Release 1.6.5 is the last release available from https://github.com/downloads/richardwilly98/elasticsearch-river-mongodb
 
 * The river is also available in "Maven Central Repository":
-<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -url https://oss.sonatype.org/content/repositories/releases/com/github/richardwilly98/elasticsearch/elasticsearch-river-mongodb/1.6.6/elasticsearch-river-mongodb-1.6.6.zip -install river-mongodb</pre>
+<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -url https://oss.sonatype.org/content/repositories/releases/com/github/richardwilly98/elasticsearch/elasticsearch-river-mongodb/1.6.8/elasticsearch-river-mongodb-1.6.8.zip -install river-mongodb</pre>
 
 * Restart ElasticSearch.
 
 h4. Manually
 
 * Create path %ES_HOME%\plugins\river-mongodb
-* Copy files: mongo-java-driver-2.11.1.jar and elasticsearch-river-mongodb-1.6.6.jar in %ES_HOME%\plugins\river-mongodb.
+* Copy files: mongo-java-driver-2.11.1.jar and elasticsearch-river-mongodb-1.6.8.jar in %ES_HOME%\plugins\river-mongodb.
 * Restart ElasticSearch.
 
 h3. Configuration
