@@ -3,7 +3,7 @@ Welcome to the elasticsearch-river-mongodb wiki!
 h2. Introduction
 
 This river uses "MongoDB":http://www.mongodb.org/ as datasource. It support attachment ("GridFS":http://www.mongodb.org/display/DOCS/GridFS).
-The main branch support ElasticSearch 0.90.0 and MongoDB 2.4.3
+The main branch support ElasticSearch 0.90.1 and MongoDB 2.4.4
 
 h2. Design
 
@@ -77,14 +77,14 @@ h4. Using plugin.bat
 Release 1.6.5 is the last release available from https://github.com/downloads/richardwilly98/elasticsearch-river-mongodb
 
 * The river is also available in "Maven Central Repository":
-<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -url https://oss.sonatype.org/content/repositories/releases/com/github/richardwilly98/elasticsearch/elasticsearch-river-mongodb/1.6.8/elasticsearch-river-mongodb-1.6.8.zip -install river-mongodb</pre>
+<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -url https://oss.sonatype.org/content/repositories/releases/com/github/richardwilly98/elasticsearch/elasticsearch-river-mongodb/1.6.9/elasticsearch-river-mongodb-1.6.9.zip -install river-mongodb</pre>
 
 * Restart ElasticSearch.
 
 h4. Manually
 
 * Create path %ES_HOME%\plugins\river-mongodb
-* Copy files: mongo-java-driver-2.11.1.jar and elasticsearch-river-mongodb-1.6.8.jar in %ES_HOME%\plugins\river-mongodb.
+* Copy files: mongo-java-driver-2.11.1.jar and elasticsearch-river-mongodb-1.6.9.jar in %ES_HOME%\plugins\river-mongodb.
 * Restart ElasticSearch.
 
 h3. Configuration
@@ -178,11 +178,12 @@ It will create one thread monitoring oplog.rs for each shard.
 
 h3. Script filters
 
-This feature requires "lang-javascript":https://github.com/elasticsearch/elasticsearch-lang-javascript plugin.
-* In order to install this plugin, simply run: 
-<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -install elasticsearch/elasticsearch-lang-javascript/1.3.0</pre>
+This feature has been tested with "lang-javascript":https://github.com/elasticsearch/elasticsearch-lang-javascript and "lang-groovy":https://github.com/elasticsearch/elasticsearch-lang-groovy plugins.
+* In order to install the plugins, simply run: 
+<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -install elasticsearch/elasticsearch-lang-javascript/1.4.0</pre>
+<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -install elasticsearch/elasticsearch-lang-groovy/1.4.0</pre>
 
-A new attribute "script" should be added to "mongodb" attribute.
+New attributes "scriptType" and "script" should be added to "mongodb" attribute. "scriptType" is optional with javascript plugin. It should be set to groovy with groovy plugin.
 
 * Example:
 
@@ -234,6 +235,8 @@ Assuming the document in MongoDB has an attribute "scorce". Only documents with 
     }
 }'</pre>
 
+Examples for Groovy plugin are available here [7]
+
 h2. Resources
 
 fn0. "http://www.mongodb.org/display/DOCS/Replica+Set+Tutorial":http://www.mongodb.org/display/DOCS/Replica+Set+Tutorial
@@ -249,5 +252,7 @@ fn4. "Example river settings with replica set and database authentication":https
 fn5. "MongoDB custom filter":https://github.com/richardwilly98/elasticsearch-river-mongodb/wiki/MongoDB-custom-filter
 
 fn6. "Example river settings with exclude fields":https://github.com/richardwilly98/elasticsearch-river-mongodb/blob/master/resources/issues/76/mongodb-river-simple.json
+
+fn7. "Example river settings using Groovy script":https://github.com/richardwilly98/elasticsearch-river-mongodb/tree/master/resources/issues/87
 
 * Much more details about oplog collection: "http://www.snailinaturtleneck.com/blog/2010/10/12/replication-internals/":http://www.snailinaturtleneck.com/blog/2010/10/12/replication-internals/
