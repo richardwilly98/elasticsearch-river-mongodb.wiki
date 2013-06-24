@@ -169,6 +169,15 @@ done!</pre>
 * The imported PDF contains the word ‘Reference’.
 <pre lang="actionscript">$ curl -XGET "localhost:9200/testmongo/files/_search?q=Reference&pretty=true"</pre>
 
+h3. Troubleshooting
+
+* Add logging in $ES_HOME\config\logging.yml
+<pre lang="actionscript">logger:
+	river.mongodb: TRACE</pre>
+
+Then restart ES.
+Please post ES log file in "Githut issues":https://github.com/richardwilly98/elasticsearch-river-mongodb/issues
+
 h2. Features
 
 h3. Sharded collection
