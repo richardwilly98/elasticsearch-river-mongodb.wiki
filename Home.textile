@@ -153,6 +153,10 @@ Create a new river for each MongoDB collection that should be indexed by Elastic
     }
 }'</pre>
 
+* Get river settings:
+
+<pre lang="actionscript">$ curl -XPUT "localhost:9200/_river/${es.river.name}/_meta"</pre>
+
 h3. Validation
 
 * Import a PDF file using mongofiles utility.
@@ -179,10 +183,13 @@ h3. Troubleshooting
 
 * Add logging in $ES_HOME\config\logging.yml
 <pre lang="actionscript">logger:
-	river.mongodb: TRACE</pre>
+  river.mongodb: TRACE
+  rest.action: TRACE
+  org.elasticsearch.river.mongodb.MongoDBRiver$Indexer: TRACE
+</pre>
 
 Then restart ES.
-Please post ES log file in "Githut issues":https://github.com/richardwilly98/elasticsearch-river-mongodb/issues
+Please post ES log file in "Github issues":https://github.com/richardwilly98/elasticsearch-river-mongodb/issues
 
 h2. Features
 
