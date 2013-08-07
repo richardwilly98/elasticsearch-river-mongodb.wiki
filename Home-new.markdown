@@ -29,49 +29,48 @@ transformation before being stored in ElasticSearch. It requires
 mapper-attachment plugin [^3] installed in ElasticSearch. A specific
 mapping is specified to support GridFS Mongo document in ElasticSearch:
 
-#### Maping for attachment  
-```
+#### Mapping for attachment  
+```js
 {
-    "testindex" : {
-        "files" : {
-            "properties" : {
-                "content" : {
-                    "path" : "full",
-                    "type" : "attachment",
-                    "fields" : {
-                        "content" : { "type": "string" },
-                        "author" : { "type": "string" },
-                        "title" : { "type": "string" },
-                        "keywords" : { "type" : "string" },
-                        "date" : {
-                            "format": "dateOptionalTime",
-                            "type": "date"
-                        },
-                        "content_type": { "type" : "string" }
-                    }
-                },
-                "chunkSize": { "type" : "long" },
-                "md5" : { "type" : "string" },
-                "length" : { "type" : "long" },
-                "filename" : { "type" : "string" },
-                "contentType" : { "type" : "string" },
-                "uploadDate" : {
-                    "format" : "dateOptionalTime",
-                    "type" : "date"
-                },
-                "metadata" : { "type" : "object" }
-            }
-        }
+  "testindex" : {
+    "files" : {
+      "properties" : {
+        "content" : {
+          "path" : "full",
+          "type" : "attachment",
+          "fields" : {
+            "content" : { "type": "string" },
+            "author" : { "type": "string" },
+            "title" : { "type": "string" },
+            "keywords" : { "type" : "string" },
+            "date" : {
+              "format": "dateOptionalTime",
+              "type": "date"
+            },
+            "content_type": { "type" : "string" }
+          }
+        },
+        "chunkSize": { "type" : "long" },
+        "md5" : { "type" : "string" },
+        "length" : { "type" : "long" },
+        "filename" : { "type" : "string" },
+        "contentType" : { "type" : "string" },
+        "uploadDate" : {
+          "format" : "dateOptionalTime",
+          "type" : "date"
+        },
+        "metadata" : { "type" : "object" }
+      }
     }
+  }
 }
 ```
 
--   content.content is the base 64 encoded binary content.
--   content.title is GridFS filename property.
--   content.content_type is GridFS content type property.
--   chunkSize, md5, length, filename, contentType and uploadDate map the
-    same property from GridFS MongoDB document.
--   metadata (optional) map metadata properties from GridFS MongoDB document.
+- content.content is the base 64 encoded binary content.
+- content.title is GridFS filename property.
+- content.content_type is GridFS content type property.
+- chunkSize, md5, length, filename, contentType and uploadDate map the same property from GridFS MongoDB document.
+- metadata (optional) map metadata properties from GridFS MongoDB document.
 
 Install Guide
 -------------
@@ -80,24 +79,25 @@ Install Guide
 
 The plugin has a dependency to [elasticsearch-mapper-attachment](https://github.com/elasticsearch/elasticsearch-mapper-attachments)
 
--   In order to install this plugin, simply run: 
-    ```$ES_HOME\bin\plugin.bat -install elasticsearch/elasticsearch-mapper-attachments/1.7.0```
-    
-    #### Using plugin.bat
-    
-    - Simply run: 
-    ```$ES_HOME\bin\plugin.bat -install richardwilly98/elasticsearch-river-mongodb/1.6.5```
+- In order to install this plugin, simply run:  
+```$ES_HOME\bin\plugin.bat -install elasticsearch/elasticsearch-mapper-attachments/1.7.0```
 
-    - Since ES 0.20.2 the plugins cannot be deployed from the command line above. Please execute as temporary workaround:
-    ```$ES_HOME\bin\plugin.bat -url https://github.com/downloads/richardwilly98/elasticsearch-river-mongodb/elasticsearch-river-mongodb-1.6.5.zip -install
-    river-mongodb```
+#### Using plugin.bat
+- Simply run:  
+```$ES_HOME\bin\plugin.bat -install richardwilly98/elasticsearch-river-mongodb/1.6.5```
 
-    Release 1.6.5 is the last release available from https://github.com/downloads/richardwilly98/elasticsearch-river-mongodb
+- Since ES 0.20.2 the plugins cannot be deployed from the command line above. Please execute as temporary workaround:  
+    $ES_HOME\bin\plugin.bat 
+    -url https://github.com/downloads/richardwilly98/elasticsearch-river-mongodb/elasticsearch-river-mongodb-1.6.5.zip 
+    -install river-mongodb 
 
-    - The river is also available in [Maven Central Repository]:
-    ```$ES_HOME\bin\plugin.bat -url https://oss.sonatype.org/content/repositories/releases/com/github/richardwilly98/elasticsearch/elasticsearch-river-mongodb/1.6.11/elasticsearch-river-mongodb-1.6.11.zip -install river-mongodb```
+Release 1.6.5 is the last release available from https://github.com/downloads/richardwilly98/elasticsearch-river-mongodb
 
--   Restart ElasticSearch.
+- The river is also available in [Maven Central Repository]:  
+```$ES_HOME\bin\plugin.bat 
+-url https://oss.sonatype.org/content/repositories/releases/com/github/richardwilly98/elasticsearch/elasticsearch-river-mongodb/1.6.11/elasticsearch-river-mongodb-1.6.11.zip -install river-mongodb```
+
+- Restart ElasticSearch.
 
 #### Manually
 
@@ -142,7 +142,7 @@ ElasticSearch.
 
 -   From shell execute the command:
 
-```js
+
 \$ curl -XPUT "localhost:9200/_river/\${es.river.name}/_meta" -d '\
 {\
  [type]() "mongodb",\
@@ -178,11 +178,9 @@ ElasticSearch.
  [type]() \${es.type.name}\
  }\
 }'
-```
 
 -   Example:
 
-```js
 \$ curl -XPUT "localhost:9200/_river/mongogridfs/_meta" -d'\
 {\
  [type]() "mongodb",\
@@ -196,12 +194,11 @@ ElasticSearch.
  [type]() "files"\
  }\
 }'
-```
 
 ### Validation
 
 -   Import a PDF file using mongofiles utility.\
-    ```$MONGO_HOME\bin\mongofiles.exe —host localhost:27017 —db testmongo —collection files put test-large-document.pdf
+    $MONGO_HOME\bin\mongofiles.exe —host localhost:27017 —db testmongo —collection files put test-large-document.pdf
     connected to: localhost:27017\
     added file: \
     {\
@@ -212,20 +209,20 @@ ElasticSearch.
      md5: "8ae3c6998db4ebbaf69421464e0c3ff9", \
      length: 50255626 \
     }\
-    done!```
+    done!
 
 -   Retrieve the indexed document by the id:
-    ```$ curl -XGET "localhost:9200/testmongo/files/4f244b4528a039f8f1178fdd?pretty=true"```
+    $ curl -XGET "localhost:9200/testmongo/files/4f244b4528a039f8f1178fdd?pretty=true"
     \
     \* The imported PDF contains the word 'Reference'.\
-    ```$ curl -XGET "localhost:9200/testmongo/files/\_search?q=Reference&pretty=true"```
+    $ curl -XGET "localhost:9200/testmongo/files/\_search?q=Reference&pretty=true"
 
 ### Troubleshooting
 
 -   Add logging in $ES_HOME\config\logging.yml\
-    ```logger:
+    logger:
      river.mongodb: TRACE
-    ```
+    
 
 Then restart ES.\
 Please post ES log file in [Github issues](https://github.com/richardwilly98/elasticsearch-river-mongodb/issues)
@@ -249,9 +246,9 @@ and
 plugins.\
 \* In order to install the plugins, simply run: \
 
-```$ES\_HOME\bin\plugin.bat -install elasticsearch/elasticsearch-lang-javascript/1.4.0```
+$ES\_HOME\bin\plugin.bat -install elasticsearch/elasticsearch-lang-javascript/1.4.0
 
-```$ES\_HOME\bin\plugin.bat -install elasticsearch/elasticsearch-lang-groovy/1.4.0```
+$ES\_HOME\bin\plugin.bat -install elasticsearch/elasticsearch-lang-groovy/1.4.0
 
 New attributes "scriptType" and "script" should be added to "mongodb"
 attribute. "scriptType" is optional with javascript plugin. It should be
@@ -262,7 +259,7 @@ set to groovy with groovy plugin.
 Assuming the document in MongoDB has an attribute "title_from_mongo"
 and this attribute should mapped to the attribute "title".
 
-```$ curl -XPUT "localhost:9200/_river/mongoscriptfilter/_meta" -d'\
+$ curl -XPUT "localhost:9200/_river/mongoscriptfilter/_meta" -d'\
 {\
  [type]() "mongodb",\
  [mongodb]() {\
@@ -276,12 +273,11 @@ delete ctx.document.title_from_mongo;"\
  [type]() "documents"\
  }\
 }'
-```
 
 Assuming the document in MongoDB has an attribute "state" if it's value
 is 'CLOSED' the document should be deleted from ES index.
 
-```$ curl -XPUT "localhost:9200/_river/mongoscriptfilter/_meta" -d'\
+$ curl -XPUT "localhost:9200/_river/mongoscriptfilter/_meta" -d'\
 {\
  [type]() "mongodb",\
  [mongodb]() {\
@@ -295,12 +291,11 @@ is 'CLOSED' the document should be deleted from ES index.
  [type]() "documents"\
  }\
 }'
-```
 
 Assuming the document in MongoDB has an attribute "scorce". Only
 documents with score \> 100 should be indexed.
 
-```$ curl -XPUT "localhost:9200/\_river/mongoscriptfilter/\_meta"-d '\
+$ curl -XPUT "localhost:9200/\_river/mongoscriptfilter/\_meta"-d '\
 {\
  [type]() "mongodb",\
  [mongodb]() {\
@@ -313,7 +308,6 @@ documents with score \> 100 should be indexed.
  [type]() "documents"\
  }\
 }'
-```
 
 Examples for Groovy plugin are available here [^8]
 
