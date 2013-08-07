@@ -155,7 +155,7 @@ Create a new river for each MongoDB collection that should be indexed by Elastic
 
 * Get river settings:
 
-<pre lang="actionscript">$ curl -XPUT "localhost:9200/_river/${es.river.name}/_meta"</pre>
+<pre lang="actionscript">$ curl -XGET "localhost:9200/_river/${es.river.name}/_meta"</pre>
 
 h3. Validation
 
