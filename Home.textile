@@ -3,7 +3,7 @@ Welcome to the elasticsearch-river-mongodb wiki!
 h2. Introduction
 
 This river uses "MongoDB":http://www.mongodb.org/ as datasource. It support attachment ("GridFS":http://www.mongodb.org/display/DOCS/GridFS).
-The main branch support ElasticSearch 0.90.2 and MongoDB 2.4.5
+The main branch support ElasticSearch 0.90.3 and MongoDB 2.4.5
 
 h2. Design
 
@@ -64,7 +64,7 @@ h3. How to install
 The plugin has a dependency to "elasticsearch-mapper-attachment":https://github.com/elasticsearch/elasticsearch-mapper-attachments
 
 * In order to install this plugin, simply run: 
-<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -install elasticsearch/elasticsearch-mapper-attachments/1.7.0</pre>
+<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -install elasticsearch/elasticsearch-mapper-attachments/1.8.0</pre>
 
 h4. Using plugin.bat
 
@@ -77,14 +77,14 @@ h4. Using plugin.bat
 Release 1.6.5 is the last release available from https://github.com/downloads/richardwilly98/elasticsearch-river-mongodb
 
 * The river is also available in "Maven Central Repository":
-<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -url https://oss.sonatype.org/content/repositories/releases/com/github/richardwilly98/elasticsearch/elasticsearch-river-mongodb/1.6.11/elasticsearch-river-mongodb-1.6.11.zip -install river-mongodb</pre>
+<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -i com.github.richardwilly98.elasticsearch/elasticsearch-river-mongodb/1.7.0</pre>
 
 * Restart ElasticSearch.
 
 h4. Manually
 
 * Create path %ES_HOME%\plugins\river-mongodb
-* Copy files: mongo-java-driver-2.11.2.jar and elasticsearch-river-mongodb-1.6.11.jar in %ES_HOME%\plugins\river-mongodb.
+* Copy files: mongo-java-driver-2.11.2.jar, elasticsearch-river-mongodb-1.7.0.jar and _site folder in %ES_HOME%\plugins\river-mongodb.
 * Restart ElasticSearch.
 
 h3. Configuration
@@ -98,7 +98,9 @@ Create a new river for each MongoDB collection that should be indexed by Elastic
 *** Mongo options settings used by the driver (only secondary_read_preference is implemented).
 *** drop_collection can be used to remove all document associated with the index type when the collection is dropper from MongoDB.
 *** exclude_fields this option will remove unwanted fields from MongoDB before documents are indexed in ES. See example [6].
+*** include_fields this option will only include specified fields from MongoDB before documents are indexed in ES. This option is mutually exclusive with exclude_fields.
 *** include_collection this option will include the collection name in the document indexed ${mongo.include.collection} is the attribute name. See example [8].
+*** initial_timestamp this option set the timestamp for the initial document import. See example [9].
 ** credentials is an array of the credential required by the databases. db can be 'admin' or 'local'. The credentials are used to connect to local and ${mongo.db.name}. See example [4].
 ** In index a throttle size can be defined ${es.throttle.size} default value is 500.
 ** In mongo a custom filter can be added in ${mongo.filter}. For more details see [5].
@@ -117,8 +119,13 @@ Create a new river for each MongoDB collection that should be indexed by Elastic
     "options": { 
       "secondary_read_preference" : true, 
       "drop_collection": ${mongo.drop.collection}, 
-      "exclude_fields": ${mongo.exclude.field},
-      "include_collection": ${mongo.include.collection}
+      "exclude_fields": ${mongo.exclude.fields},
+      "include_fields": ${mongo.include.fields},
+      "include_collection": ${mongo.include.collection},
+      "initial_timestamp": {
+        "script_type": ${mongo.initial.timestamp.script.type},
+        "script": ${mongo.initial.timestamp.script}
+      }
     },
     "credentials":
     [
@@ -203,7 +210,7 @@ h3. Script filters
 This feature has been tested with "lang-javascript":https://github.com/elasticsearch/elasticsearch-lang-javascript and "lang-groovy":https://github.com/elasticsearch/elasticsearch-lang-groovy plugins.
 * In order to install the plugins, simply run: 
 <pre lang="actionscript">%ES_HOME%\bin\plugin.bat -install elasticsearch/elasticsearch-lang-javascript/1.4.0</pre>
-<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -install elasticsearch/elasticsearch-lang-groovy/1.4.0</pre>
+<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -install elasticsearch/elasticsearch-lang-groovy/1.5.0</pre>
 
 New attributes "scriptType" and "script" should be added to "mongodb" attribute. "scriptType" is optional with javascript plugin. It should be set to groovy with groovy plugin.
 
@@ -279,4 +286,5 @@ fn7. "Example river settings using Groovy script":https://github.com/richardwill
 
 fn8. "Example river settings with include collection":https://github.com/richardwilly98/elasticsearch-river-mongodb/tree/master/resources/issues/101
 
+fn9. "Example river settings with initial timestamp":https://github.com/richardwilly98/elasticsearch-river-mongodb/commit/57fc1c7867a24211d2acd92ca7b50d5859ad2c27
 * Much more details about oplog collection: "http://www.snailinaturtleneck.com/blog/2010/10/12/replication-internals/":http://www.snailinaturtleneck.com/blog/2010/10/12/replication-internals/
