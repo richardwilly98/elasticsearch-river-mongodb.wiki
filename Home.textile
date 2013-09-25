@@ -96,7 +96,7 @@ Create a new river for each MongoDB collection that should be indexed by Elastic
 ** servers is an array of mongo instances. If not specify the ${mongo.instance1.host} (default value: localhost) and ${mongo.instance1.port} (default value: 27017)
 ** options define additional river options.
 *** Mongo options settings used by the driver (only secondary_read_preference is implemented).
-*** drop_collection can be used to remove all document associated with the index type when the collection is dropper from MongoDB.
+*** drop_collection can be used to remove all document associated with the index type when the collection is dropped from MongoDB.
 *** exclude_fields this option will remove unwanted fields from MongoDB before documents are indexed in ES. See example [6].
 *** include_fields this option will only include specified fields from MongoDB before documents are indexed in ES. This option is mutually exclusive with exclude_fields.
 *** include_collection this option will include the collection name in the document indexed ${mongo.include.collection} is the attribute name. See example [8].
