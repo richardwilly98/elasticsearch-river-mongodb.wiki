@@ -3,7 +3,7 @@ Welcome to the elasticsearch-river-mongodb wiki!
 h2. Introduction
 
 This river uses "MongoDB":http://www.mongodb.org/ as datasource. It support attachment ("GridFS":http://www.mongodb.org/display/DOCS/GridFS).
-The main branch support ElasticSearch 0.90.3 and MongoDB 2.4.5
+The main branch support ElasticSearch 0.90.5 and MongoDB 2.4.6
 
 h2. Design
 
