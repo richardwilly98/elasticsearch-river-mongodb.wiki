@@ -69,15 +69,16 @@ The plugin has a dependency to "elasticsearch-mapper-attachment":https://github.
 h4. Using plugin.bat
 
 * Simply run: 
+<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -i com.github.richardwilly98.elasticsearch/elasticsearch-river-mongodb/1.7.0</pre>
+
+* Other options:
+** The plugin can be installed directly using Maven Central url. Releases are available in Maven Repository since 1.6.5:
+<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -url https://oss.sonatype.org/content/repositories/releases/com/github/richardwilly98/elasticsearch/elasticsearch-river-mongodb/{river.version}/elasticsearch-river-mongodb-{river.version}.zip -install river-mongodb</pre>
+** Old releases (up to 1.6.5) are available in Github downloads: 
 <pre lang="actionscript">%ES_HOME%\bin\plugin.bat -install richardwilly98/elasticsearch-river-mongodb/1.6.5</pre>
 
-* Since ES 0.20.2 the plugins cannot be deployed from the command line above. Please execute as temporary workaround:
-<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -url https://github.com/downloads/richardwilly98/elasticsearch-river-mongodb/elasticsearch-river-mongodb-1.6.5.zip -install river-mongodb</pre>
-
-Release 1.6.5 is the last release available from https://github.com/downloads/richardwilly98/elasticsearch-river-mongodb
-
-* The river is also available in "Maven Central Repository":
-<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -i com.github.richardwilly98.elasticsearch/elasticsearch-river-mongodb/1.7.0</pre>
+* Install issue
+The command line plugin has changes few times in ES. Please look at the syntax [10]
 
 * Restart ElasticSearch.
 
@@ -287,4 +288,7 @@ fn7. "Example river settings using Groovy script":https://github.com/richardwill
 fn8. "Example river settings with include collection":https://github.com/richardwilly98/elasticsearch-river-mongodb/tree/master/resources/issues/101
 
 fn9. "Example river settings with initial timestamp":https://github.com/richardwilly98/elasticsearch-river-mongodb/commit/57fc1c7867a24211d2acd92ca7b50d5859ad2c27
+
+fn10. "Installing plugin":http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/modules-plugins.html#installing
+
 * Much more details about oplog collection: "http://www.snailinaturtleneck.com/blog/2010/10/12/replication-internals/":http://www.snailinaturtleneck.com/blog/2010/10/12/replication-internals/
