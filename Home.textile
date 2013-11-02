@@ -104,6 +104,7 @@ Create a new river for each MongoDB collection that should be indexed by Elastic
 *** initial_timestamp this option set the timestamp for the initial document import. See example [9].
 ** credentials is an array of the credential required by the databases. db can be 'admin' or 'local'. The credentials are used to connect to local and ${mongo.db.name}. See example [4].
 ** In index a throttle size can be defined ${es.throttle.size} default value is 500.
+** In index a bulk update size can be defined ${es.bulk.size} default value is 100.
 ** In mongo a custom filter can be added in ${mongo.filter}. For more details see [5].
 
 * From shell execute the command:
@@ -141,6 +142,7 @@ Create a new river for each MongoDB collection that should be indexed by Elastic
   "index": { 
     "name": ${es.index.name}, 
     "throttle_size": ${es.throttle.size},
+    "bulk_size": ${es.bulk.size},
     "type": ${es.type.name}
   }
 }'</pre>
