@@ -195,7 +195,7 @@ h3. Troubleshooting
 <pre lang="actionscript">logger:
   river.mongodb: TRACE
   rest.action: TRACE
-  org.elasticsearch.river.mongodb.MongoDBRiver$Indexer: TRACE
+  org.elasticsearch.river.mongodb.MongoDBRiver: TRACE
 </pre>
 
 Then restart ES.
