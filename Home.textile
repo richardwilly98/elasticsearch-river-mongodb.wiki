@@ -3,7 +3,7 @@ Welcome to the elasticsearch-river-mongodb wiki!
 h2. Introduction
 
 This river uses "MongoDB":http://www.mongodb.org/ as datasource. It support attachment ("GridFS":http://www.mongodb.org/display/DOCS/GridFS).
-The main branch support ElasticSearch 0.90.5 and MongoDB 2.4.6
+The main branch support ElasticSearch 0.90.5 and MongoDB 2.4.8
 
 h2. Design
 
@@ -64,12 +64,12 @@ h3. How to install
 The plugin has a dependency to "elasticsearch-mapper-attachment":https://github.com/elasticsearch/elasticsearch-mapper-attachments
 
 * In order to install this plugin, simply run: 
-<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -install elasticsearch/elasticsearch-mapper-attachments/1.8.0</pre>
+<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -install elasticsearch/elasticsearch-mapper-attachments/1.9.0</pre>
 
 h4. Using plugin.bat
 
 * Simply run: 
-<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -i com.github.richardwilly98.elasticsearch/elasticsearch-river-mongodb/1.7.0</pre>
+<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -i com.github.richardwilly98.elasticsearch/elasticsearch-river-mongodb/1.7.2</pre>
 
 * Other options:
 ** The plugin can be installed directly using Maven Central url. Releases are available in Maven Repository since 1.6.5:
@@ -85,7 +85,7 @@ The command line plugin has changes few times in ES. Please look at the syntax [
 h4. Manually
 
 * Create path %ES_HOME%\plugins\river-mongodb
-* Copy files: mongo-java-driver-2.11.2.jar, elasticsearch-river-mongodb-1.7.0.jar and _site folder in %ES_HOME%\plugins\river-mongodb.
+* Copy files: mongo-java-driver-2.11.3.jar, elasticsearch-river-mongodb-1.7.2.jar and _site folder in %ES_HOME%\plugins\river-mongodb.
 * Restart ElasticSearch.
 
 h3. Configuration
@@ -102,9 +102,12 @@ Create a new river for each MongoDB collection that should be indexed by Elastic
 *** include_fields this option will only include specified fields from MongoDB before documents are indexed in ES. This option is mutually exclusive with exclude_fields.
 *** include_collection this option will include the collection name in the document indexed ${mongo.include.collection} is the attribute name. See example [8].
 *** initial_timestamp this option set the timestamp for the initial document import. See example [9].
+*** skip_initial_import this option will skip the initial import (using collection data) and directly use oplog.rs collection. The default is false.
 ** credentials is an array of the credential required by the databases. db can be 'admin' or 'local'. The credentials are used to connect to local and ${mongo.db.name}. See example [4].
 ** In index a throttle size can be defined ${es.throttle.size} default value is 500.
 ** In index a bulk update size can be defined ${es.bulk.size} default value is 100.
+** In index bulk processor settings can be changed: ${es.bulk.actions} default value is 1000, ${es.bulk.size} default value is 5mb, ${es.bulk.concurrent.requests} default value is 50, ${es.bulk.flush.interval} default value is 10ms.
+
 ** In mongo a custom filter can be added in ${mongo.filter}. For more details see [5].
 
 * From shell execute the command:
@@ -127,7 +130,8 @@ Create a new river for each MongoDB collection that should be indexed by Elastic
       "initial_timestamp": {
         "script_type": ${mongo.initial.timestamp.script.type},
         "script": ${mongo.initial.timestamp.script}
-      }
+      },
+      "skip_initial_import" : ${mongo.skip.initial.import}
     },
     "credentials":
     [
@@ -144,6 +148,12 @@ Create a new river for each MongoDB collection that should be indexed by Elastic
     "throttle_size": ${es.throttle.size},
     "bulk_size": ${es.bulk.size},
     "type": ${es.type.name}
+    "bulk": {
+      "actions": ${es.bulk.actions},
+      "size": ${es.bulk.size},
+      "concurrent_requests": ${es.bulk.concurrent.requests},
+      "flush_interval": ${es.bulk.flush.interval}
+    }
   }
 }'</pre>
 
