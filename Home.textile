@@ -3,7 +3,7 @@ Welcome to the elasticsearch-river-mongodb wiki!
 h2. Introduction
 
 This river uses "MongoDB":http://www.mongodb.org/ as datasource. It support attachment ("GridFS":http://www.mongodb.org/display/DOCS/GridFS).
-The main branch support ElasticSearch 0.90.5 and MongoDB 2.4.8
+The main branch support ElasticSearch 0.90.7 and MongoDB 2.4.8
 
 h2. Design
 
@@ -69,7 +69,7 @@ The plugin has a dependency to "elasticsearch-mapper-attachment":https://github.
 h4. Using plugin.bat
 
 * Simply run: 
-<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -i com.github.richardwilly98.elasticsearch/elasticsearch-river-mongodb/1.7.2</pre>
+<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -i com.github.richardwilly98.elasticsearch/elasticsearch-river-mongodb/1.7.3</pre>
 
 * Other options:
 ** The plugin can be installed directly using Maven Central url. Releases are available in Maven Repository since 1.6.5:
@@ -84,8 +84,8 @@ The command line plugin has changes few times in ES. Please look at the syntax [
 
 h4. Manually
 
-* Create path %ES_HOME%\plugins\river-mongodb
-* Copy files: mongo-java-driver-2.11.3.jar, elasticsearch-river-mongodb-1.7.2.jar and _site folder in %ES_HOME%\plugins\river-mongodb.
+* Create path $ES_HOME\plugins\river-mongodb
+* Copy files: mongo-java-driver-2.11.3.jar, elasticsearch-river-mongodb-1.7.2.jar and _site folder in $ES_HOME\plugins\river-mongodb.
 * Restart ElasticSearch.
 
 h3. Configuration
@@ -101,11 +101,13 @@ Create a new river for each MongoDB collection that should be indexed by Elastic
 *** exclude_fields this option will remove unwanted fields from MongoDB before documents are indexed in ES. See example [6].
 *** include_fields this option will only include specified fields from MongoDB before documents are indexed in ES. This option is mutually exclusive with exclude_fields.
 *** include_collection this option will include the collection name in the document indexed ${mongo.include.collection} is the attribute name. See example [8].
+*** import_all_collections this option will import all collections of the specified database. ${mongo.collection.name} value is ignored in that scenario.
 *** initial_timestamp this option set the timestamp for the initial document import. See example [9].
 *** skip_initial_import this option will skip the initial import (using collection data) and directly use oplog.rs collection. The default is false.
+*** store_statistics statistics of documents indexed will be store in ES in _river/${es.river.name}
 ** credentials is an array of the credential required by the databases. db can be 'admin' or 'local'. The credentials are used to connect to local and ${mongo.db.name}. See example [4].
-** In index a throttle size can be defined ${es.throttle.size} default value is 500.
-** In index a bulk update size can be defined ${es.bulk.size} default value is 100.
+** Deprecated use bulk processor settings - In index a throttle size can be defined ${es.throttle.size} default value is 500.
+** Deprecated use bulk processor settings - In index a bulk update size can be defined ${es.bulk.size} default value is 100.
 ** In index bulk processor settings can be changed: ${es.bulk.actions} default value is 1000, ${es.bulk.size} default value is 5mb, ${es.bulk.concurrent.requests} default value is 50, ${es.bulk.flush.interval} default value is 10ms.
 
 ** In mongo a custom filter can be added in ${mongo.filter}. For more details see [5].
@@ -127,11 +129,13 @@ Create a new river for each MongoDB collection that should be indexed by Elastic
       "exclude_fields": ${mongo.exclude.fields},
       "include_fields": ${mongo.include.fields},
       "include_collection": ${mongo.include.collection},
+      "import_all_collections": ${mongo.import.all.collections},
       "initial_timestamp": {
         "script_type": ${mongo.initial.timestamp.script.type},
         "script": ${mongo.initial.timestamp.script}
       },
-      "skip_initial_import" : ${mongo.skip.initial.import}
+      "skip_initial_import" : ${mongo.skip.initial.import},
+      "store_statistics" : ${mongo.store.statistics},
     },
     "credentials":
     [
