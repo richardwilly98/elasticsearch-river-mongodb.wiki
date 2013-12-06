@@ -293,15 +293,15 @@ fn2. "http://www.elasticsearch.org/guide/reference/mapping/attachment-type.html"
 
 fn3. "Ubuntu install script for MongoDB and ElasticSearch":https://gist.github.com/2392977
 
-fn4. "Example river settings with replica set and database authentication":https://github.com/richardwilly98/elasticsearch-river-mongodb/blob/master/resources/river-settings-with-replicaset-and-authentication.txt
+fn4. "Example river settings with replica set and database authentication":https://github.com/richardwilly98/elasticsearch-river-mongodb/blob/master/manual-testing/river-settings-with-replicaset-and-authentication.txt
 
 fn5. "MongoDB custom filter":https://github.com/richardwilly98/elasticsearch-river-mongodb/wiki/MongoDB-custom-filter
 
-fn6. "Example river settings with exclude fields":https://github.com/richardwilly98/elasticsearch-river-mongodb/blob/master/resources/issues/76/mongodb-river-simple.json
+fn6. "Example river settings with exclude fields":https://github.com/richardwilly98/elasticsearch-river-mongodb/blob/master/manual-testing/issues/76/mongodb-river-simple.json
 
-fn7. "Example river settings using Groovy script":https://github.com/richardwilly98/elasticsearch-river-mongodb/tree/master/resources/issues/87
+fn7. "Example river settings using Groovy script":https://github.com/richardwilly98/elasticsearch-river-mongodb/tree/master/manual-testing/issues/87
 
-fn8. "Example river settings with include collection":https://github.com/richardwilly98/elasticsearch-river-mongodb/tree/master/resources/issues/101
+fn8. "Example river settings with include collection":https://github.com/richardwilly98/elasticsearch-river-mongodb/tree/master/manual-testing/issues/101
 
 fn9. "Example river settings with initial timestamp":https://github.com/richardwilly98/elasticsearch-river-mongodb/commit/57fc1c7867a24211d2acd92ca7b50d5859ad2c27
 
