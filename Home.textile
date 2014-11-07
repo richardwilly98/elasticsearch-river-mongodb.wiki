@@ -16,8 +16,8 @@ Mongo document is stored within ElasticSearch without transformation. The new do
 h3. GridFS Mongo Document Implementation
 
 GridFS Mongo document (with large binary content) requires transformation before being stored in ElasticSearch. It requires mapper-attachment plugin [2] installed in ElasticSearch. A specific mapping is specified to support GridFS Mongo document in ElasticSearch:
-* Maping for attachment
-<pre lang="actionscript">{
+* Mapping for attachment
+<pre lang="javascript">{
   "testindex" : {
     "files" : {
       "properties" : {
