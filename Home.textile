@@ -265,7 +265,7 @@ Assuming the document in MongoDB has an attribute "state" if it's value is 'CLOS
     }
 }'</pre>
 
-Assuming the document in MongoDB has an attribute "scorce". Only documents with score > 100 should be indexed.
+Assuming the document in MongoDB has an attribute "score", only documents with score >= 100 should be indexed.
 
 <pre lang="actionscript">$ curl -XPUT "localhost:9200/_river/mongoscriptfilter/_meta" -d'
 {
@@ -273,7 +273,7 @@ Assuming the document in MongoDB has an attribute "scorce". Only documents with 
     "mongodb": {
       "db": "testmongo", 
       "collection": "documents", 
-      "script": "if( ctx.document.score > 100 ) { ctx.ignore = true; }"
+      "script": "if( ctx.document.score < 100 ) { ctx.ignore = true; }"
     },
     "index": {
       "name": "testmongo", 
