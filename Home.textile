@@ -3,7 +3,7 @@ Welcome to the elasticsearch-river-mongodb wiki!
 h2. Introduction
 
 This river uses "MongoDB":http://www.mongodb.org/ as datasource. It support attachment ("GridFS":http://www.mongodb.org/display/DOCS/GridFS).
-The main branch support ElasticSearch 0.90.7 and MongoDB 2.4.8
+The main branch support ElasticSearch 1.4.2, MongoDB 2.6.6 and TokuMX 1.5.1
 
 h2. Design
 
@@ -64,12 +64,12 @@ h3. How to install
 The plugin has a dependency to "elasticsearch-mapper-attachment":https://github.com/elasticsearch/elasticsearch-mapper-attachments
 
 * In order to install this plugin, simply run: 
-<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -install elasticsearch/elasticsearch-mapper-attachments/1.9.0</pre>
+<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -install elasticsearch/elasticsearch-mapper-attachments/2.4.1</pre>
 
 h4. Using plugin.bat
 
 * Simply run: 
-<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -i com.github.richardwilly98.elasticsearch/elasticsearch-river-mongodb/1.7.3</pre>
+<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -i com.github.richardwilly98.elasticsearch/elasticsearch-river-mongodb/2.0.5</pre>
 
 * Other options:
 ** The plugin can be installed directly using Maven Central url. Releases are available in Maven Repository since 1.6.5:
@@ -85,7 +85,7 @@ The command line plugin has changes few times in ES. Please look at the syntax [
 h4. Manually
 
 * Create path $ES_HOME\plugins\river-mongodb
-* Copy files: mongo-java-driver-2.11.3.jar, elasticsearch-river-mongodb-1.7.2.jar and _site folder in $ES_HOME\plugins\river-mongodb.
+* Copy files: mongo-java-driver-*.*.*.jar, elasticsearch-river-mongodb-*.*.*.jar and _site folder in $ES_HOME\plugins\river-mongodb.
 * Restart ElasticSearch.
 
 h3. Configuration
