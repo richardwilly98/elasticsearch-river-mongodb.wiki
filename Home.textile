@@ -226,8 +226,9 @@ h3. Script filters
 
 This feature has been tested with "lang-javascript":https://github.com/elasticsearch/elasticsearch-lang-javascript and "lang-groovy":https://github.com/elasticsearch/elasticsearch-lang-groovy plugins.
 * In order to install the plugins, simply run: 
-<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -install elasticsearch/elasticsearch-lang-javascript/1.4.0</pre>
-<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -install elasticsearch/elasticsearch-lang-groovy/1.5.0</pre>
+<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -install elasticsearch/elasticsearch-lang-javascript/2.4.1</pre>
+If required install Groovy plugin (this plugin is included in ES since 1.3.x)
+<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -install elasticsearch/elasticsearch-lang-groovy/{groovy.version}</pre>
 
 New attributes "scriptType" and "script" should be added to "mongodb" attribute. "scriptType" is optional with javascript plugin. It should be set to groovy with groovy plugin.
 
