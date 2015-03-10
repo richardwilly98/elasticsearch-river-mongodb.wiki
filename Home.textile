@@ -3,7 +3,7 @@ Welcome to the elasticsearch-river-mongodb wiki!
 h2. Introduction
 
 This river uses "MongoDB":http://www.mongodb.org/ as datasource. It support attachment ("GridFS":http://www.mongodb.org/display/DOCS/GridFS).
-The main branch support ElasticSearch 1.4.2, MongoDB 2.6.6 and TokuMX 1.5.1
+The main branch support ElasticSearch 1.4.2, MongoDB 3.0.0 and TokuMX 1.5.1
 
 h2. Design
 
@@ -69,7 +69,7 @@ The plugin has a dependency to "elasticsearch-mapper-attachment":https://github.
 h4. Using plugin.bat
 
 * Simply run: 
-<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -i com.github.richardwilly98.elasticsearch/elasticsearch-river-mongodb/2.0.5</pre>
+<pre lang="actionscript">%ES_HOME%\bin\plugin.bat -i com.github.richardwilly98.elasticsearch/elasticsearch-river-mongodb/2.0.6</pre>
 
 * Other options:
 ** The plugin can be installed directly using Maven Central url. Releases are available in Maven Repository since 1.6.5:
