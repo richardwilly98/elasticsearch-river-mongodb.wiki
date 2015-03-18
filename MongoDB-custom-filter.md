@@ -25,12 +25,8 @@ So the river setting will be:
 }
 ``` 
 
-Filter has been only tested with "MongoDB dot notation" [1].
+Filter has been only tested with [MongoDB dot notation](http://docs.mongodb.org/manual/core/document/#dot-notation).
 
-Filter value should be prefix by o. because of the structure of the document in oplog.rs collection. More details available here [2].
+Filter value should be prefix by o. because of the structure of the document in oplog.rs collection. More details available here [Replication Internals](http://www.kchodorow.com/blog/2010/10/12/replication-internals/).
 
 Current limitation: The indexed document will not be remove from ES index if the filter condition does not match anymore. In our example needs_indexing has been set to 1 so the document is indexed by ES. A new update in MongoDB set needs_indexing to 0 the document will not be remove from ES.
-
-fn1. "Dot Notation (Reaching into Objects)":http://www.mongodb.org/display/DOCS/Dot+Notation+(Reaching+into+Objects)
-
-fn2. "Replication Internals":http://www.kchodorow.com/blog/2010/10/12/replication-internals/
