@@ -20,7 +20,7 @@ So the river setting will be:
   "filter": "{\"o.score\" : 1}"
  },
  "index": {
-  "name": "documentsindex",
+  "name": "documentsindex"
  }
 }
 ``` 
