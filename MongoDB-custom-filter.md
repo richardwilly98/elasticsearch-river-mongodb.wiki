@@ -1,9 +1,11 @@
-The river settings support a new filter attribute which can be used as a "trigger" for the document that should be indexed.
+The river settings support a new filter attribute which can be used as a "trigger" for the document that should be indexed.  
 
 Let"s say there is a document { "name": "richard", "needs_idexing": 0 } stored in MongoDB. This document should be only indexed by ES if needs_indexing is 1. 
 The filter attribute could be used for this scenario. The filter value will be: {"o.needs_indexing": 1}.
-So the river setting will be:
-<pre lang="actionscript">{
+So the river setting will be:  
+
+```json
+{
  "type": "mongodb",
  "mongodb": {
   "servers": [
@@ -15,12 +17,13 @@ So the river setting will be:
   "db": "testriver",
   "collection": "documents",
   "gridfs": "false",
-  "filter": "{"o.score" : 1}"
+  "filter": "{\"o.score\" : 1}"
  },
  "index": {
   "name": "documentsindex",
  }
-}</pre>
+}
+``` 
 
 Filter has been only tested with "MongoDB dot notation" [1].
 
