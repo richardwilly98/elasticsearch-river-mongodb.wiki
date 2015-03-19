@@ -205,7 +205,7 @@ done!</pre>
 
 h3. Troubleshooting
 
-* Add logging in $ES_HOME\config\logging.yml
+* Add logging in $ES_HOME\config\logging.yml (/etc/elasticsearch/logging.yml in Ubuntu)
 <pre lang="actionscript">logger:
   river.mongodb: TRACE
   rest.action: TRACE
